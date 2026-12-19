@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#20211f">
+  <title>Sign In | FINE DINE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="home-link" href="index.html" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6"/></svg>
+    </a>
+    <a class="brand" href="index.html">FINE DINE <span class="chevron"></span></a>
+    <button class="settings-button" type="button" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/></svg>
+    </button>
+  </header>
+
+  <main class="page">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to FINE DINE</a>
+
+    <section class="auth-card" aria-labelledby="page-title">
+      <h1 id="page-title">Welcome back</h1>
+      <p class="intro" id="intro-text">Access your reservations, food orders, and profile settings.</p>
+
+      <div class="tabs" role="tablist" aria-label="Account options">
+        <button class="tab active" id="signin-tab" type="button" role="tab" aria-selected="true">Sign In</button>
+        <button class="tab" id="signup-tab" type="button" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <div class="field" id="name-field" hidden>
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="Enter your full name">
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="password">Password</label>
+            <button class="text-button" id="forgot-button" type="button">Forgot password?</button>
+          </div>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Minimum 6 characters" minlength="6" required>
+            <button class="eye-button" id="toggle-password" type="button" aria-label="Show password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field" id="confirm-field" hidden>
+          <label for="confirm-password">Confirm password</label>
+          <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password">
+        </div>
+
+        <label class="terms" id="terms-row" hidden>
+          <input type="checkbox" id="terms">
+          <span>I agree to the <a href="#" class="inline-link">Terms and Conditions</a>.</span>
+        </label>
+
+        <button class="primary-button" id="submit-button" type="submit">Sign In</button>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="separator"><span></span><p>Or continue with</p><span></span></div>
+
+      <div class="social-buttons">
+        <button class="social-button" type="button" data-provider="Google">
+          <span class="google-mark" aria-hidden="true">G</span> Google
+        </button>
+        <button class="social-button" type="button" data-provider="Facebook">
+          <span class="facebook-mark" aria-hidden="true">f</span> Facebook
+        </button>
+      </div>
+
+      <p class="prototype-note">Demo interface · Connect an authentication service before using real customer accounts.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
